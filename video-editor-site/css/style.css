@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= THEME VARIABLES ================= */
+
+:root {
+  --bg: #000;
+  --surface: #0b0b0b;
+  --text-main: #fff;
+  --text-muted: #aaa;
+  --border: #222;
+}
+
+body.light {
+  --bg: #fff;
+  --surface: #f5f5f5;
+  --text-main: #000;
+  --text-muted: #555;
+  --border: #ddd;
+}
+
+/* ================= BASE ================= */
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.7;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* ================= PAGE TRANSITION WRAPPER ================= */
+
+.page {
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: pageIn 0.4s ease forwards;
+}
+
+.page.fade-out {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes pageIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 70px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--text-main);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-main);
+}
+
+/* Theme toggle */
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* ================= LAYOUT ================= */
+
+.container {
+  max-width: 980px;
+  margin: 100px auto;
+  padding: 0 24px;
+}
+
+/* ================= HERO ================= */
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  max-width: 720px;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+/* ================= SERVICES ================= */
+
+.services-list {
+  margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.service-item {
+  transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+  transform: translateY(-4px);
+}
+
+.service-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.service-item hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.service-item p {
+  color: var(--text-muted);
+  max-width: 650px;
+}
+
+/* ================= WORK ================= */
+
+.work-grid {
+  margin-top: 90px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 60px;
+}
+
+.work-item {
+  transition: transform 0.3s ease;
+}
+
+.work-item:hover {
+  transform: translateY(-6px);
+}
+
+/* ================= VIDEO ================= */
+
+.video-box {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: var(--surface);
+}
+
+.video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= CONTACT ================= */
+
+.contact {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.contact-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(6px);
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 22px 30px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+
+/* ================= PRELOADER ================= */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#preloader span {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+/* Hidden state */
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
